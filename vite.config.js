@@ -1,7 +1,10 @@
+import glsl from 'vite-plugin-glsl'
+
 export default {
     root: '.',
-    publicDir: './static/',
+    publicDir: './public/static/',
     base: './',
+    plugins: [ glsl()],
     server:
     {
         host:true,
