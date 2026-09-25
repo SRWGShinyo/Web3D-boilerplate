@@ -1,30 +1,22 @@
-import './style.css'
-import { AmbientLight, BoxGeometry, Mesh, MeshBasicMaterial, MeshNormalMaterial, MeshStandardMaterial, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
+import * as THREE from 'three';
+import './style.css';
 
-const sizes = {
-  width: 800,
-  height: 600
-}
 
-// Scene
-const scene: Scene = new Scene()
+//Scene and Camera
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.z = 3;
 
-// Cube
-const geometry = new BoxGeometry(1,1,1)
-const material = new MeshBasicMaterial({color: 0xff0000})
-const cube = new Mesh(geometry, material)
-scene.add(cube)
 
-// Camera
-const camera = new PerspectiveCamera(100, sizes.width / sizes.height, 0.1, 1000)
-camera.position.z = 2
-scene.add(camera)
+// Renderer Creation
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
 
-// Renderer
-const canvas : any  = document.querySelector('canvas.webgl')
-const renderer = new WebGLRenderer({
-  canvas: canvas
-})
+const cube = new THREE.Mesh(
+  new THREE.BoxGeometry(),
+  new THREE.MeshBasicMaterial({ color: 0xff0000 }),
+);
+scene.add(cube);
 
-renderer.setSize(sizes.width, sizes.height)
-renderer.render(scene, camera)
+renderer.render(scene, camera);
