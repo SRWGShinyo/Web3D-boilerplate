@@ -1,6 +1,6 @@
 export default {
     root: '.',
-    publicDir: './static/',
+    publicDir: './public/',
     base: './',
     server:
     {
